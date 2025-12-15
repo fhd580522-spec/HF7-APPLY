@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقديم إدارة سيرفر 𝐇𝐅𝟕 𝐂𝐨𝐦𝐦𝐢𝐧𝐭𝐲</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0; padding:0; font-family:'Cairo',sans-serif;
+  min-height:100vh; display:flex; justify-content:center; align-items:center;
+  overflow:hidden; background:url('https://cdn.discordapp.com/attachments/1420398906889470146/1449988324508041317/02929258-83A0-4191-AF48-0C85D0906C0D.png?ex=69418f1c&is=69403d9c&hm=f869c39373626a07d7d9d90cdd3d1a1b0ad7cd23099aaf4aaa9b1b78e7d30332') no-repeat center center/cover;
+  position:relative;
+}
+body::before{
+  content:""; position:absolute; inset:0;
+  backdrop-filter:blur(6px); background:rgba(0,0,0,0.5); z-index:0;
+}
+#particles{position:fixed; inset:0; z-index:0;}
+
+form{
+  background:rgba(2,6,23,0.85); padding:30px; border-radius:20px;
+  backdrop-filter:blur(8px); max-width:600px; width:100%;
+  box-shadow:0 0 50px rgba(34,211,238,0.5); position:relative; z-index:1;
+  animation:fadeIn 1s ease forwards;
+}
+h2{text-align:center;margin-bottom:25px;color:#22d3ee; text-shadow:0 0 15px #22d3ee; font-size:2rem;}
+
+input,textarea,select{
+  width:100%; margin-bottom:15px; padding:14px; border-radius:12px; border:none; outline:none;
+  font-size:1rem; transition:.4s;
+  background:linear-gradient(145deg,#0f172a,#1e293b);
+  color:#e0f2fe; box-shadow:0 0 10px rgba(34,211,238,0.3);
+}
+input::placeholder, textarea::placeholder, select option{
+  color:#93c5fd;
+}
+input:hover,textarea:hover,select:hover{
+  box-shadow:0 0 25px #22d3ee; transform:scale(1.03);
+  background:linear-gradient(145deg,#1e293b,#0f172a);
+}
+select{
+  color:#e0f2fe;
+}
+button{
+  background:linear-gradient(135deg,#22d3ee,#3b82f6); color:#020617; font-weight:700; cursor:pointer;
+  transition:.3s; box-shadow:0 0 15px #22d3ee;
+}
+button:hover{transform:scale(1.08);box-shadow:0 0 25px #22d3ee,0 0 50px #3b82f6;}
+
+#msg{
+  display:none;text-align:center;margin-top:10px;padding:12px;border-radius:12px;
+  background:#22d37f;color:#020617;font-weight:700;
+  box-shadow:0 0 20px #22d3ee;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(40px);} to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<form id="applyForm">
+<h2>تقديم إدارة سيرفر 𝐇𝐅𝟕 𝐂𝐨𝐦𝐦𝐢𝐧𝐭𝐲</h2>
+<input type="text" id="username" placeholder="اسمك / اليوزر" required>
+<input type="number" id="age" placeholder="عمرك (اختياري)">
+<textarea id="experience" placeholder="وش خبرتك" required></textarea>
+<textarea id="why" placeholder="ليه نختارك وش المميز فيك" required></textarea>
+<input type="text" id="activeTime" placeholder="كم مدة تفاعلك" required>
+<select id="section" required>
+  <option value="">هل بتأدي القسم؟</option>
+  <option value="نعم">نعم</option>
+  <option value="لا">لا</option>
+</select>
+<textarea id="notes" placeholder="ملاحظات إضافية"></textarea>
+<button type="submit">إرسال الطلب</button>
+<div id="msg">✅ تم إرسال تقديمك بنجاح!</div>
+</form>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script>
+particlesJS("particles",{
+  particles:{number:{value:120,density:{enable:true,value_area:1000}},
+  color:{value:"#22d3ee"},shape:{type:"circle"},
+  opacity:{value:0.5},size:{value:3},line_linked:{enable:true,distance:150,color:"#22d3ee",opacity:0.4,width:1},
+  move:{enable:true,speed:2,direction:"none",random:false,straight:false,out_mode:"out",bounce:false}},
+  interactivity:{detect_on:"canvas",events:{onhover:{enable:true,mode:"repulse"},onclick:{enable:true,mode:"push"}},
+  modes:{repulse:{distance:120},push:{particles_nb:6}}},retina_detect:true
+});
+</script>
+
+<script>
+const form=document.getElementById('applyForm');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const data={
+    username:document.getElementById('username').value,
+    age:document.getElementById('age').value,
+    experience:document.getElementById('experience').value,
+    why:document.getElementById('why').value,
+    activeTime:document.getElementById('activeTime').value,
+    section:document.getElementById('section').value,
+    notes:document.getElementById('notes').value
+  };
+  try {
+    await fetch('http://fi6.bot-hosting.net:21351/apply', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(data)
+    });
+    document.getElementById('msg').style.display='block';
+    form.reset();
+    setTimeout(()=>{document.getElementById('msg').style.display='none';},3000);
+  } catch(err){
+    alert('❌ حدث خطأ أثناء إرسال التقديم.');
+    console.error(err);
+  }
+});
+</script>
+
+</body>
+</html>
